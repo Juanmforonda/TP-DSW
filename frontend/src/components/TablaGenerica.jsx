@@ -221,7 +221,9 @@ export function EntityTable({
             if (
               col.key === 'precioMensualBase' ||
               col.key === 'longitudMax' ||
-              col.key === 'nroPilon'
+              col.key === 'nroPilon' ||
+              col.key === 'eslora' ||
+              col.key === 'esloraMaxima'
             ) {
               return (
                 <div key={col.key} className="mb-3">
