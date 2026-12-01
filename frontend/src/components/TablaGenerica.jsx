@@ -50,11 +50,13 @@ export function EntityTable({
   };
 
   const guardarCambios = () => {
-    const datosActualizados = { ...selected };
+    const datosActualizados = {};
+
     columns.forEach((col) => {
-    if (col.readonly) {
-      delete datosActualizados[col.key];
-    }});
+      if (!col.readonly && col.key !== 'id') {
+        datosActualizados[col.key] = selected[col.key];
+      }
+    });
 
     if (datosActualizados.precioMensualBase !== undefined) {
       datosActualizados.precioMensualBase = Number(
@@ -75,60 +77,61 @@ export function EntityTable({
     <div className="table-container">
       {loading ? (
         <LoadingState message={`Cargando ${entityName}s...`} />
-      ) : <CTable
-        striped
-        hover
-        bordered
-        borderColor="primary"
-        responsive
-        className="c-table-custom"
-      >
-        <CTableHead>
-          <CTableRow>
-            {columns.map((col) => (
-              
-              <CTableHeaderCell key={col.key}>{col.label}</CTableHeaderCell>
-            ))}
-            {onEdit && <CTableHeaderCell></CTableHeaderCell>}
-            {onDelete && <CTableHeaderCell></CTableHeaderCell>}
-            {extraActions && <CTableHeaderCell></CTableHeaderCell>}
-          </CTableRow>
-        </CTableHead>
-        <CTableBody>
-          {data.map((item) => (
-            <CTableRow key={item.id}>
+      ) : (
+        <CTable
+          striped
+          hover
+          bordered
+          borderColor="primary"
+          responsive
+          className="c-table-custom"
+        >
+          <CTableHead>
+            <CTableRow>
               {columns.map((col) => (
-                <CTableDataCell key={col.key}>{item[col.key]}</CTableDataCell>
+                <CTableHeaderCell key={col.key}>{col.label}</CTableHeaderCell>
               ))}
-              {onEdit && (
-                <CTableDataCell>
-                  <CButton
-                    color="warning"
-                    size="sm"
-                    onClick={() => abrirEditar(item)}
-                  >
-                    Editar
-                  </CButton>
-                </CTableDataCell>
-              )}
-              {onDelete && (
-                <CTableDataCell>
-                  <CButton
-                    color="danger"
-                    size="sm"
-                    onClick={() => abrirEliminar(item)}
-                  >
-                    Eliminar
-                  </CButton>
-                </CTableDataCell>
-              )}
-              {extraActions && (
-                <CTableDataCell>{extraActions(item)}</CTableDataCell>
-              )}
+              {onEdit && <CTableHeaderCell></CTableHeaderCell>}
+              {onDelete && <CTableHeaderCell></CTableHeaderCell>}
+              {extraActions && <CTableHeaderCell></CTableHeaderCell>}
             </CTableRow>
-          ))}
-        </CTableBody>
-      </CTable>}
+          </CTableHead>
+          <CTableBody>
+            {data.map((item) => (
+              <CTableRow key={item.id}>
+                {columns.map((col) => (
+                  <CTableDataCell key={col.key}>{item[col.key]}</CTableDataCell>
+                ))}
+                {onEdit && (
+                  <CTableDataCell>
+                    <CButton
+                      color="warning"
+                      size="sm"
+                      onClick={() => abrirEditar(item)}
+                    >
+                      Editar
+                    </CButton>
+                  </CTableDataCell>
+                )}
+                {onDelete && (
+                  <CTableDataCell>
+                    <CButton
+                      color="danger"
+                      size="sm"
+                      onClick={() => abrirEliminar(item)}
+                    >
+                      Eliminar
+                    </CButton>
+                  </CTableDataCell>
+                )}
+                {extraActions && (
+                  <CTableDataCell>{extraActions(item)}</CTableDataCell>
+                )}
+              </CTableRow>
+            ))}
+          </CTableBody>
+        </CTable>
+      )}
 
       <CModal visible={modalOpen} onClose={() => setModalOpen(false)}>
         <CModalHeader>Confirmar eliminación</CModalHeader>
@@ -158,15 +161,14 @@ export function EntityTable({
             ) {
               return null;
             }
-            
+
             if (col.key === 'estado') {
               const estadoActual = String(selected?.estado ?? '').toLowerCase();
 
               const esBox = entityName === 'box';
               const esAmarra = entityName === 'amarra';
 
-              const estaOcupado =
-                estadoActual === 'ocupado';
+              const estaOcupado = estadoActual === 'ocupado';
 
               const opciones = esBox
                 ? ['disponible', 'mantenimiento']
@@ -178,11 +180,8 @@ export function EntityTable({
                 <div key={col.key} className="mb-3">
                   <label className="form-label">{col.label}</label>
 
-                  {((esBox || esAmarra) && estaOcupado) ? (
-                    <CFormInput
-                      value="Ocupado"
-                      disabled
-                    />
+                  {(esBox || esAmarra) && estaOcupado ? (
+                    <CFormInput value="Ocupado" disabled />
                   ) : (
                     <select
                       className="form-select"
@@ -199,8 +198,6 @@ export function EntityTable({
                 </div>
               );
             }
-
-
 
             if (col.key === 'zona') {
               return (

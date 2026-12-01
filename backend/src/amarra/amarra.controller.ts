@@ -11,7 +11,7 @@ import { sendHttpError } from '../shared/http-errors.js';
 const em = orm.em;
 em.getRepository(Amarra);
 
-const CAMPOS_EDITABLES_AMARRA = ['estado', 'precioMensualBase', 'longitudMax', 'zona', 'nroPilon'] as const;
+const CAMPOS_EDITABLES_AMARRA = ['estado', 'precioMensualBase', 'longitudMax', 'zona', 'nroPilon', ] as const;
 
 
 function sanitizeAmarraInput(req: Request, res: Response, next: NextFunction) {
