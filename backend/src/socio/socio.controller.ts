@@ -23,7 +23,7 @@ import { sendHttpError } from '../shared/http-errors.js';
 
 const em = orm.em;
 
-const CAMPOS_EDITABLES_SOCIO = ['nombre', 'apellido', 'email', 'telefono'] as const;
+const CAMPOS_EDITABLES_SOCIO = ['nombre', 'apellido', 'email', 'telefono', 'dni' ] as const;
 
 // Middleware opcional de sanitización (limpia el body)
 function sanitizeSocioInput(req: Request, res: Response, next: NextFunction) {
